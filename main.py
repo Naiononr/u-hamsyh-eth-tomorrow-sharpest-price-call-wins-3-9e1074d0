@@ -35,6 +35,14 @@ def main() -> int:
     path = os.path.join(output_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
+
+    # Read back and confirm the file holds exactly the validated line:
+    # a truncated or re-encoded write must fail loudly, not ship silently.
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != LINE:
+        print("entry.txt does not match the validated line", file=sys.stderr)
+        return 1
     return 0
 
 
